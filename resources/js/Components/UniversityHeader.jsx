@@ -68,12 +68,20 @@ export default function UniversityHeader({
                             {/* SQUARE PROFILE / LOGO IMAGE WITH PRONOUNCED OVERLAP & SHADOW */}
                             <div className="-mt-14 sm:-mt-16 shrink-0">
                                 <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-white dark:bg-slate-800 p-2 shadow-2xl border-4 border-white dark:border-slate-800 flex items-center justify-center overflow-hidden">
-                                    <div className={`w-full h-full rounded-xl ${university.logoBg || 'bg-blue-900 text-white'} flex flex-col items-center justify-center font-extrabold text-2xl tracking-wider shadow-inner`}>
-                                        <span>{university.logoText}</span>
-                                        <span className="text-[9px] font-medium text-blue-200 uppercase tracking-widest mt-0.5">
-                                            {university.established}
-                                        </span>
-                                    </div>
+                                    {university.logo ? (
+                                        <img
+                                            src={university.logo.startsWith('http') ? university.logo : university.logo}
+                                            alt={`${university.name} Logo`}
+                                            className="w-full h-full object-contain"
+                                        />
+                                    ) : (
+                                        <div className={`w-full h-full rounded-xl ${university.logoBg || 'bg-blue-900 text-white'} flex flex-col items-center justify-center font-extrabold text-2xl tracking-wider shadow-inner`}>
+                                            <span>{university.logoText}</span>
+                                            <span className="text-[9px] font-medium text-blue-200 uppercase tracking-widest mt-0.5">
+                                                {university.established}
+                                            </span>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
 

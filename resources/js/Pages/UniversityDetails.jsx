@@ -39,6 +39,7 @@ export default function UniversityDetails({ university = null, slug = 'universit
         website: university.website || '',
         ranking: university.ranking || 'Top Ranked Global Institution',
         coverImage: university.cover_image || 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80',
+        logo: university.logo || null,
         logoText: university.name ? university.name.split(' ').map(w => w[0]).join('').substring(0, 3) : 'UN',
         logoBg: 'bg-blue-900 text-white',
         established: 'Est. Partner Campus',

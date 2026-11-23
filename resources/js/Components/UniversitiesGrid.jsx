@@ -71,12 +71,20 @@ export default function UniversitiesGrid({
                 {uniList.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {uniList.map((uni) => {
+                            // Handle both relative paths (universities/logos/xyz.jpg) and full paths (/storage/universities/logos/xyz.jpg)
+                            const resolveImagePath = (path) => {
+                                if (!path) return null;
+                                if (path.startsWith('http')) return path;
+                                if (path.startsWith('/storage/')) return path;
+                                return `/storage/${path}`;
+                            };
+
                             const coverImg = uni.cover_image
-                                ? (uni.cover_image.startsWith('http') ? uni.cover_image : `/storage/${uni.cover_image}`)
+                                ? resolveImagePath(uni.cover_image)
                                 : (uni.image || 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80');
 
                             const logoImg = uni.logo
-                                ? (uni.logo.startsWith('http') ? uni.logo : `/storage/${uni.logo}`)
+                                ? resolveImagePath(uni.logo)
                                 : null;
 
                             const initials = (uni.name || 'UN')
