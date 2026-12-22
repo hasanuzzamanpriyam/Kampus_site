@@ -120,32 +120,34 @@ export default function TopBar({ onSearch }) {
                         {/* Vertical Divider Line */}
                         <div className="hidden sm:block border-l border-slate-700 h-5" />
 
-                        {/* Partner / Admin / Student Shortcut Button */}
-                        {isPartner ? (
-                            <Link
-                                href="/partner/documents"
-                                className="bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-400/40 font-extrabold text-xs px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm hover:scale-105 transition-all flex items-center gap-1.5 shrink-0"
-                            >
-                                <FileText className="w-3.5 h-3.5 text-purple-300" />
-                                <span>Partner Portal</span>
-                            </Link>
-                        ) : isAdmin ? (
-                            <Link
-                                href="/admin/dashboard"
-                                className="bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 border border-blue-400/40 font-extrabold text-xs px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm hover:scale-105 transition-all flex items-center gap-1.5 shrink-0"
-                            >
-                                <LayoutDashboard className="w-3.5 h-3.5 text-blue-300" />
-                                <span>Admin Panel</span>
-                            </Link>
-                        ) : (
-                            <button
-                                onClick={() => setIsPartnerModalOpen(true)}
-                                className="bg-white hover:bg-slate-100 text-slate-900 dark:bg-slate-100 dark:hover:bg-white font-extrabold text-xs px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm hover:scale-105 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
-                            >
-                                <Handshake className="w-3.5 h-3.5 text-purple-700" />
-                                <span>Become a Partner</span>
-                            </button>
-                        )}
+                        {/* Partner / Admin / Student Shortcut Button - HIDDEN ON MOBILE */}
+                        <div className="hidden sm:flex">
+                            {isPartner ? (
+                                <Link
+                                    href="/partner/documents"
+                                    className="bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-400/40 font-extrabold text-xs px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm hover:scale-105 transition-all flex items-center gap-1.5 shrink-0"
+                                >
+                                    <FileText className="w-3.5 h-3.5 text-purple-300" />
+                                    <span>Partner Portal</span>
+                                </Link>
+                            ) : isAdmin ? (
+                                <Link
+                                    href="/admin/dashboard"
+                                    className="bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 border border-blue-400/40 font-extrabold text-xs px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm hover:scale-105 transition-all flex items-center gap-1.5 shrink-0"
+                                >
+                                    <LayoutDashboard className="w-3.5 h-3.5 text-blue-300" />
+                                    <span>Admin Panel</span>
+                                </Link>
+                            ) : (
+                                <button
+                                    onClick={() => setIsPartnerModalOpen(true)}
+                                    className="bg-white hover:bg-slate-100 text-slate-900 dark:bg-slate-100 dark:hover:bg-white font-extrabold text-xs px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm hover:scale-105 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                                >
+                                    <Handshake className="w-3.5 h-3.5 text-purple-700" />
+                                    <span>Become a Partner</span>
+                                </button>
+                            )}
+                        </div>
 
                         {/* USER ACCOUNT DROPDOWN */}
                         <div className="relative shrink-0">

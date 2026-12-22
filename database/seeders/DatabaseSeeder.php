@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             CountryUniversityCourseSeeder::class,
             BlogSeeder::class,
             EmployeeSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }
